@@ -15,7 +15,7 @@ animate and speak it in any other app.
   exported `avatar.svg` and the player all render through the same function, so
   what you design is what ships.
 
-Built with Angular 19, Tailwind and Spartan NG. Every avatar is 200×200 vector
+Built with Angular 21, Tailwind and Spartan NG. Every avatar is 200×200 vector
 SVG — no images, no fonts, no runtime assets.
 
 ![The creator, form traits](docs/screenshots/creator-form.png)
@@ -38,7 +38,7 @@ Open <http://localhost:4200>.
 | `/` | The creator | <https://mateuszpsuja.github.io/AvatarCreator/> |
 | `/demo` | Gallery of exported avatars, each played by the real player | <https://mateuszpsuja.github.io/AvatarCreator/demo> |
 
-Requires Node 18+ (developed on Node 20/25).
+Requires Node `^20.19.0 || ^22.12.0 || >=24.0.0` (developed on Node 22/25).
 
 ## The export bundle
 
@@ -124,7 +124,7 @@ npm install file:../AvatarCreator/dist/avatar-player
 ```
 
 `angular-avatar-player` is an `ng-packagr` library with partial-Ivy output and
-peer-depends on Angular 19. The geometry in `src/lib/geometry` is plain
+peer-depends on Angular `>=19.0.0 <23.0.0`. The geometry in `src/lib/geometry` is plain
 TypeScript, which is what lets the exporter bake avatars server-side.
 
 The geometry lives inside the Angular library rather than in a package of its

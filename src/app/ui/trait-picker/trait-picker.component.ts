@@ -1,5 +1,4 @@
 import { Component, input, output, computed } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 export interface TraitOption<T = string> {
@@ -13,7 +12,6 @@ export interface TraitOption<T = string> {
 @Component({
   selector: 'app-trait-picker',
   standalone: true,
-  imports: [CommonModule],
   template: `
     <div class="flex flex-wrap gap-1.5" role="radiogroup" [attr.aria-label]="label()">
       @for (opt of options(); track opt.value) {

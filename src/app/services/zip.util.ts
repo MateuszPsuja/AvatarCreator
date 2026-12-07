@@ -83,7 +83,10 @@ function dosDateTime(date: Date): { time: number; date: number } {
  *   oversized export fails loudly instead of writing a file no extractor
  *   can open.
  */
-export function createZip(entries: ZipEntry[], now: Date = new Date()): Uint8Array {
+export function createZip(
+  entries: ZipEntry[],
+  now: Date = new Date(),
+): Uint8Array<ArrayBuffer> {
   if (entries.length > 0xffff) {
     throw new Error(`ZIP supports at most 65535 entries, got ${entries.length}`);
   }

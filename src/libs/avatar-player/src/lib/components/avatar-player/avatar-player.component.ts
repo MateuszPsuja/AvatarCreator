@@ -8,7 +8,6 @@ import {
   inject,
   NgZone,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import type { AvatarConfig } from '../../geometry';
 import { LipSyncService } from '../../services/lip-sync.service';
 import { SvgAvatarComponent } from '../svg-avatar/svg-avatar.component';
@@ -16,7 +15,7 @@ import { SvgAvatarComponent } from '../svg-avatar/svg-avatar.component';
 @Component({
   selector: 'app-avatar-player',
   standalone: true,
-  imports: [CommonModule, SvgAvatarComponent],
+  imports: [SvgAvatarComponent],
   // Declared here so importing this standalone component is enough. Without it
   // a consumer that skips AvatarPlayerModule gets a NullInjectorError at
   // runtime rather than a compile error.

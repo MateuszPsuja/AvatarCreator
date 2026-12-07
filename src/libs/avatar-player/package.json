@@ -1,6 +1,6 @@
 {
   "name": "angular-avatar-player",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Animated SVG avatar component for Angular. Blinking, eye movement, head idle motion and lip sync, rendered as pure vector SVG with no images or runtime assets.",
   "keywords": [
     "angular",
@@ -27,9 +27,9 @@
   "author": "Mateusz Psuja",
   "sideEffects": false,
   "peerDependencies": {
-    "@angular/common": "^19.2.0",
-    "@angular/core": "^19.2.0",
-    "@angular/platform-browser": "^19.2.0"
+    "@angular/common": ">=19.0.0 <23.0.0",
+    "@angular/core": ">=19.0.0 <23.0.0",
+    "@angular/platform-browser": ">=19.0.0 <23.0.0"
   },
   "dependencies": {
     "tslib": "^2.3.0"

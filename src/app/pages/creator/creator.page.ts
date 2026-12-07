@@ -1,6 +1,5 @@
 // pages/creator/creator.page.ts
 import { Component, signal, computed, inject, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import type {
   AvatarConfig,
@@ -42,7 +41,6 @@ const HISTORY_LIMIT = 60;
   selector: 'app-creator-page',
   standalone: true,
   imports: [
-    CommonModule,
     FormsModule,
     HlmButtonDirective,
     HlmSeparatorComponent,

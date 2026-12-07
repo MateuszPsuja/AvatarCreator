@@ -19,7 +19,6 @@ import {
   OnInit,
   ChangeDetectionStrategy,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import type { AvatarConfig } from 'angular-avatar-player';
 import { AvatarPlayerComponent } from 'angular-avatar-player';
@@ -33,7 +32,7 @@ const LIGHTBOX_SIZE = 170;
 @Component({
   selector: 'app-demo-page',
   standalone: true,
-  imports: [CommonModule, AvatarPlayerComponent],
+  imports: [AvatarPlayerComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './demo.page.html',
   styleUrl: './demo.page.scss',

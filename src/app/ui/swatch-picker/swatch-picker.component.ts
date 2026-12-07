@@ -1,5 +1,4 @@
 import { Component, input, output } from '@angular/core';
-import { CommonModule } from '@angular/common';
 
 export interface Swatch<T = string> {
   value: T;
@@ -10,7 +9,6 @@ export interface Swatch<T = string> {
 @Component({
   selector: 'app-swatch-picker',
   standalone: true,
-  imports: [CommonModule],
   template: `
     <div class="flex flex-wrap gap-1.5" role="radiogroup" [attr.aria-label]="label()">
       @for (swatch of swatches(); track swatch.value) {
