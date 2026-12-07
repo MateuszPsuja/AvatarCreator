@@ -111,13 +111,13 @@ describe('SvgAvatarComponent', () => {
     // bug this guards was a computed reading a plain @Input, which froze the
     // avatar on its first render and made every picker do nothing.
     const before = fixture.nativeElement.querySelector('.avatar-svg').innerHTML;
-    expect(before).not.toContain('helmet-clip');
+    expect(before).not.toContain('clip-path="url(#helmet-clip)"');
 
     setInput('config', { ...mockConfig, profession: 'astronaut' });
     fixture.detectChanges();
 
     const after = fixture.nativeElement.querySelector('.avatar-svg').innerHTML;
-    expect(after).toContain('helmet-clip');
+    expect(after).toContain('clip-path="url(#helmet-clip)"');
   });
 
   it('re-renders when only the profession changes', () => {
@@ -178,15 +178,26 @@ describe('SvgAvatarComponent', () => {
     expect(component.helmetClipUrl()).toBe('url(#helmet-clip)');
   });
 
-  it('must pin facial hair to view-box coordinates', () => {
-    // The stylesheet sets `transform-box: fill-box` on every child so the head
-    // rotation has a sensible origin. That rule also caught the facial hair,
-    // whose transform positions it against the face — under fill-box,
-    // `translate(100,88)` resolved to 100 bounding-box-widths and threw the
-    // beard up over the eyes. These layers must opt back into view-box.
-    const styles = (SvgAvatarComponent as unknown as { ɵcmp: { styles: string[] } }).ɵcmp.styles.join('\n');
-    expect(styles).toContain('transform-box: view-box');
-    expect(styles).toMatch(/layer-mustache[\s\S]*?layer-beard[\s\S]*?transform-box: view-box/);
+  it('must not transform the facial hair', () => {
+    // The stylesheet sets `transform-box: fill-box` on every child. A CSS or
+    // SVG transform on these layers would resolve against their bounding box
+    // instead of the view-box and throw the beard up over the eyes, so the
+    // rescale is baked into the path data and no transform may reappear here.
+    const markup = fixture.nativeElement.innerHTML;
+    expect(markup).not.toMatch(/class="layer-mustache"[^>]*transform=/);
+    expect(markup).not.toMatch(/class="layer-beard"[^>]*transform=/);
+    expect(fixture.nativeElement.querySelector('.layer-mustache').getAttribute('transform')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.layer-beard').getAttribute('transform')).toBeNull();
+  });
+
+  it('pivots the head idle motion in view-box coordinates', () => {
+    // The head pivot is a canvas coordinate (the neck), so the head has to opt
+    // back out of the fill-box default or the idle rotation swings it around
+    // its own bounding box instead.
+    const head = fixture.nativeElement.querySelector('.layer-head');
+    const styles = getComputedStyle(head);
+    expect(styles.transformBox).toBe('view-box');
+    expect(styles.transformOrigin).toBe('100px 150px');
   });
 
   it('must not use emulated encapsulation', () => {
@@ -195,8 +206,8 @@ describe('SvgAvatarComponent', () => {
     // have. The styles would silently stop applying and the skin-coloured
     // eyelids would render at full size, covering the eyes.
     const definition = (SvgAvatarComponent as unknown as { ɵcmp: { encapsulation: number } }).ɵcmp;
-    // 0 = None, 1 = Emulated, 2 = None, 3 = ShadowDom
-    expect(definition.encapsulation).toBe(0);
+    // ViewEncapsulation: Emulated = 0, None = 2, ShadowDom = 3.
+    expect(definition.encapsulation).toBe(2);
   });
 
   it('hides the eyelids by default so the eyes stay visible', () => {

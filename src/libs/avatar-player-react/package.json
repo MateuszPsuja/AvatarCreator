@@ -1,6 +1,6 @@
 {
   "name": "react-avatar-player",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Animated SVG avatar components and hooks for React. Blinking, eye movement, head idle motion and lip sync, rendered as pure vector SVG with no images or runtime assets.",
   "keywords": [
     "react",

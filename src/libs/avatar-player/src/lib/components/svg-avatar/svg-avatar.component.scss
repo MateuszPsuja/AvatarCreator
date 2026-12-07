@@ -47,6 +47,7 @@
 
   // ── Head idle motion — pure CSS animation (no JS CD overhead) ──
   .layer-head {
+    transform-box: view-box;
     transform-origin: 100px 150px; // neck pivot point
 
     &.animate-idle {

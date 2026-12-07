@@ -305,7 +305,7 @@ export function buildAvatarSvgInner(config: AvatarConfig, opts: BuildAvatarOptio
   const hairFront = `<g class="layer-hair-front"${clipAttr(hairClip)}>${hair.front}</g>`;
   const accessory = `<g class="layer-accessory">${profession.accessory}</g>`;
 
-  const head = `<g class="layer-head"${animated ? ' animate-idle' : ''}>` + [ears, hairBack, face, eyeGroup, lashes, eyelids, brows, nose, mouth, facialHair, glassesGroup, hairFront, accessory].join('') + `</g>`;
+  const head = `<g class="layer-head${animated ? ' animate-idle' : ''}">` + [ears, hairBack, face, eyeGroup, lashes, eyelids, brows, nose, mouth, facialHair, glassesGroup, hairFront, accessory].join('') + `</g>`;
 
   return defs + body + neck + head;
 }
