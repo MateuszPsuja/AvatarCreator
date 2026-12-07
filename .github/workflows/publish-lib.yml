@@ -49,11 +49,11 @@ jobs:
         run: npm run build:libs
 
       - name: Publish angular-avatar-player
-        run: npm publish dist/avatar-player --provenance --access public
+        run: npm publish ./dist/avatar-player --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Publish react-avatar-player
-        run: npm publish dist/avatar-player-react --provenance --access public
+        run: npm publish ./dist/avatar-player-react --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
